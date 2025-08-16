@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_web_category,web_category,model_web_category,base.group_user,1,1,1,1
-access_web_subcategory,web_subcategory,model_web_subcategory,base.group_user,1,1,1,1
-access_product_catalog,access_product_catalog,model_product_catalog,base.group_user,1,1,1,1
-
-
