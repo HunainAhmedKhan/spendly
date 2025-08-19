@@ -3,7 +3,7 @@
     'name': 'POS Extension',
     'author': "HAK Technologies",
     'website': "https://www.HAKTechnologies.com",
-    'version': '0.1',
+    'version': '0.2',
     'images': ['static/description/icon.png'],
     'license': 'AGPL-3',
     'category': 'Point of Sale',
