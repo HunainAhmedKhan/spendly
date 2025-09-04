@@ -8,7 +8,7 @@
                         <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 80px;" alt="Logo"/>
                     </div>
                     <div class="col-9" style="border-bottom: 1px solid black; text-align: center; font-size: 32px; font-weight: bold;">
-                        <span t-esc="company.company_id.name"/>
+                        <span t-esc="company.name"/>
                     </div>
 
 
