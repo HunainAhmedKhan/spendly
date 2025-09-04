@@ -10,9 +10,6 @@
                     <div class="col-9" style="border-bottom: 1px solid black; text-align: center; font-size: 32px; font-weight: bold;">
                         <span t-esc="company.name"/>
                     </div>
-
-
-
                     <div class="row col-12" style="margin-top:5px;font-size:45px;border-bottom: 1px solid black;" t-field="company.report_header" name="moto"/>
                 </div>
 
