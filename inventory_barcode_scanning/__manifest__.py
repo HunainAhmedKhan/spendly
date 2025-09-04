@@ -24,7 +24,7 @@
     'category': 'Warehouse',
     'summary': 'Barcode Support in Stock Picking.',
     'description': """Increase Quantity of Product by entering Barcode.""",
-    'author': 'Cybrosys Techno Solutions',
+    'author': "HAK Technologies",
     'company': 'Cybrosys Techno Solutions',
     'maintainer': 'Cybrosys Techno Solutions',
     'website': 'https://www.cybrosys.com',
