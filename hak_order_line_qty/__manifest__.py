@@ -8,7 +8,7 @@
         OrderLines qty
     """,
 
-    'author': "HAKTechnologies",
+    'author': "HAK Technologies",
     'website': "https://www.HAKTechnologies.com",
     'license': 'AGPL-3',
     'images': ['description/icon.png'],
