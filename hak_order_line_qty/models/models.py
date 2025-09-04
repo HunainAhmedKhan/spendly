@@ -4,69 +4,6 @@ from collections import defaultdict
 from odoo.exceptions import UserError
 from string import digits
 
-class ProductTemplateInh(models.Model):
-    _inherit = 'product.template'
-
-    qty_bol = fields.Boolean()
-    location_qty_1 = fields.Float(string="CVS", compute="compute_the_available_qty", store=True)
-    location_qty_2 = fields.Float(string="SAA", compute="compute_the_available_qty", store=True)
-    location_qty_3 = fields.Float(string="GHR", compute="compute_the_available_qty", store=True)
-    location_qty_4 = fields.Float(string="SHQ", compute="compute_the_available_qty", store=True)
-    location_qty_5 = fields.Float(string="WH", compute="compute_the_available_qty", store=True)
-    location_qty_6 = fields.Float(string="STR", compute="compute_the_available_qty", store=True)
-
-    @api.depends("qty_available")
-    def compute_the_available_qty(self):
-        for rec in self:
-            rec.location_qty_1 = sum(self.env['stock.quant'].search(
-                [("location_id.location_id.name", '=', 'CVS'), ("product_id.product_tmpl_id", '=', rec.id),
-                 ("on_hand", '=', True)]).mapped("quantity"))
-
-            rec.location_qty_3 = sum(self.env['stock.quant'].search(
-                [("location_id.location_id.name", '=', 'GHR'), ("product_id.product_tmpl_id", '=', rec.id),
-                 ("on_hand", '=', True)]).mapped("quantity"))
-
-            rec.location_qty_4 = sum(self.env['stock.quant'].search(
-                [("location_id.location_id.name", '=', 'SHQ'), ("product_id.product_tmpl_id", '=', rec.id),
-                 ("on_hand", '=', True)]).mapped("quantity"))
-
-            rec.location_qty_5 = sum(self.env['stock.quant'].search(
-                [("location_id.location_id.name", '=', 'WH'), ("product_id.product_tmpl_id", '=', rec.id),
-                 ("on_hand", '=', True)]).mapped("quantity"))
-
-            rec.location_qty_6 = sum(self.env['stock.quant'].search(
-                [("location_id.location_id.name", '=', 'TRD'), ("product_id.product_tmpl_id", '=', rec.id),
-                 ("on_hand", '=', True)]).mapped("quantity"))
-
-    def cal_available_qty(self):
-        pro_obj = self.env['product.template'].search([("qty_bol",'=',False)],limit=2500)
-        if pro_obj:
-            for rec in pro_obj:
-                rec.qty_bol=True
-                rec.location_qty_1 = sum(self.env['stock.quant'].search(
-                    [("location_id.location_id.name", '=', 'CVS'), ("product_id.product_tmpl_id", '=', rec.id),
-                     ("on_hand", '=', True)]).mapped("quantity"))
-
-                rec.location_qty_3 = sum(self.env['stock.quant'].search(
-                    [("location_id.location_id.name", '=', 'GHR'), ("product_id.product_tmpl_id", '=', rec.id),
-                     ("on_hand", '=', True)]).mapped("quantity"))
-
-                rec.location_qty_4 = sum(self.env['stock.quant'].search(
-                    [("location_id.location_id.name", '=', 'SHQ'), ("product_id.product_tmpl_id", '=', rec.id),
-                     ("on_hand", '=', True)]).mapped("quantity"))
-
-                rec.location_qty_5 = sum(self.env['stock.quant'].search(
-                    [("location_id.location_id.name", '=', 'WH'), ("product_id.product_tmpl_id", '=', rec.id),
-                     ("on_hand", '=', True)]).mapped("quantity"))
-
-                rec.location_qty_6 = sum(self.env['stock.quant'].search(
-                    [("location_id.location_id.name", '=', 'TRD'), ("product_id.product_tmpl_id", '=', rec.id),
-                     ("on_hand", '=', True)]).mapped("quantity"))
-        else:
-            pro_obj = self.env['product.template'].search([("qty_bol", '=', True)])
-            for rec in pro_obj:
-                rec.qty_bol=False
-
 
 class SaleOrderLineInh(models.Model):
     _inherit = 'sale.order.line'
@@ -80,16 +17,6 @@ class SaleOrderLineInh(models.Model):
             for line in order.order_line:
                 line.number = number
                 number += 1
-
-
-class PurchaseOrderInh(models.Model):
-    _inherit = 'purchase.order'
-
-    def button_approve(self, force=False):
-        rec = super().button_approve()
-        self.write({'state': 'purchase', 'date_approve': self.date_order})
-        return {}
-
 
 class PurchaseOrderLineInh(models.Model):
     _inherit = 'purchase.order.line'
@@ -159,16 +86,3 @@ class AccountMoveLine(models.Model):
             for line in order.invoice_line_ids:
                 line.number = number
                 number += 1
-
-
-class StockPickingInh(models.Model):
-    _inherit = 'stock.picking'
-
-    scheduled_date = fields.Datetime(
-        'Scheduled Date', compute='_compute_scheduled_date', inverse='_set_scheduled_date', store=True,
-        index=True, default=fields.Datetime.now, tracking=True,
-        help="Scheduled time for the first part of the shipment to be processed. Setting manually a value here would set it as expected date for all the stock moves.")
-
-    date_deadline = fields.Datetime(
-        "Deadline",
-        help="Date Promise to the customer on the top level document (SO/PO)")
