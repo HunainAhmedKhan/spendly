@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+          <record model="ir.ui.view" id="view_product_image_form">
+            <field name="name">product.product.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_policy']" position="after">
+                    <field name="image_urls" invisible="1"/>
+                     <field name="arabicName" invisible="1"/>
+                     <field name="arabicDescription" invisible="1"/>
+                     <field name="arabicCategory" invisible="1"/>
+                    <field name="subCategory" invisible="1"/>
+                    <field name="arabicSubCategory" invisible="1"/>
+                    <field name="brand" invisible="1"/>
+                    <field name="ar_brand" invisible="1"/>
+                    <field name="material" invisible="1"/>
+                    <field name="ar_material" invisible="1"/>
+                    <field name="size" invisible="1"/>
+                    <field name="ar_size" invisible="1"/>
+                    <field name="unit" invisible="1"/>
+                    <field name="ar_unit"/>
+                    <field name="avalable_color" invisible="1"/>
+                    <field name="ar_color" invisible="1"/>
+                    <field name="flash_sale" invisible="1"/>
+                    <field name="ar_flash_sale" invisible="1"/>
+                    <field name="website_name" invisible="1"/>
+                    <field name="webDescription" invisible="1"/>
+                    <field name="webCategory" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

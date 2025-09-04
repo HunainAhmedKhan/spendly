@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_salesperson">
+        <t t-call="web.html_container">
+            <t t-call="web.layout">
+                <div class="header" style="text-align:center;width:280px;">
+                    <table  class="table table-borderless" style="width:280;">
+                        <tr>
+                            <td>
+                                <!--                                <h5>-->
+                                <div style="text-align:center;font-size: 14px;text-align:center;font-weight:bold">
+                                    مؤسسة حسين بن علوى مقيبل للتجارة
+                                </div>
+                                <!--                                </h5>-->
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap" style="font-size: 14px ;text-align:center;text-align:center;font-weight: bold;">
+                                <div>
+                                    <strong>HUSSAIN BIN ALAWI MUQAIBAL TRD. EST.</strong>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr >
+                            <td>
+                                <div style="text-align:center;background-color: black;color: white;font-weight: bold;">
+                                    <span t-esc="docs.session_id.name"/>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr >
+                            <td >
+                                <div style="text-align:center;text-align:center;font-weight: bold;border: 2px solid black;padding:5px;">
+                                    DAILY SALES REPORT
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="text-align:center;text-align:center;width:280px;margin-top:-45px;">
+
+                        <div style="text-align:text-align:center;line-height: 1;width:280px;font-weight: bold;">
+                            <table class="table table-borderless" style="line-height: 0.5;">
+                                <tr>
+                                    <td>
+                                        <h4 style="font-weight: bold;text-align:left;">Sessions</h4>
+                                        <h5 style="font-weight: bold;">
+                                            <t t-raw="docs.sessions"/>
+                                        </h5>
+
+                                    </td>
+                                    <td/>
+                                    <td/>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold;"/>
+                                    <td style="text-align: right;font-weight: bold;"><strong>Date:</strong></td>
+                                    <td style="text-align: right;font-weight: bold;">
+                                        <strong><span style="font-weight: bold;" t-esc="docs.date_from" t-options="{&quot;widget&quot;: &quot;date&quot;}"/></strong>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid black;">
+                                    <td style="font-weight: bold;text-align:left;"><strong>Payments</strong></td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;font-weight: bold;">
+                                        <span><strong>Total OMR</strong></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:left;">Cash</td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;">
+                                        <span style="font-weight: bold;" t-if="docs.total_payment_amount_cash">
+                                            <t t-esc="'%.3f' % (docs.total_payment_amount_cash)"/>
+                                        </span>
+                                        <span style="font-weight: bold;" t-else="">0.00</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:left;">Bank</td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;">
+                                        <span t-if="docs.total_payment_amount_bank">
+                                            <t t-esc="'%.3f' % (docs.total_payment_amount_bank)"/>
+                                        </span>
+                                        <span style="font-weight: bold;" t-else="">0.00</span>
+                                    </td>
+                                </tr>
+                                <tr class="emph">
+                                    <td style="text-align:left;" >Credit</td>
+                                    <td style="width: 20px;"/>
+
+                                    <td style="width: 160px;text-align: right;">
+                                        <span t-if="docs.total_payment_amount_credit" style="font-weight: bold;">
+                                            <t t-esc="'%.3f' % (docs.total_payment_amount_credit)"/>
+                                        </span>
+                                        <span style="font-weight: bold;" t-else="">0.00</span>
+                                    </td>
+                                </tr>
+                                <t t-set="tax_cash" t-value="((docs.total_payment_amount_bank+docs.total_payment_amount_cash)-((docs.total_payment_amount_bank+docs.total_payment_amount_cash)/105)*100)"/>
+                                <t t-set="tax_credit" t-value="((docs.total_payment_amount_credit)-((docs.total_payment_amount_credit)/105)*100)"/>
+                                <tr class="emph" style="border-bottom: 1px solid black;border-top: 1px solid black;">
+                                    <td class="text-nowrap" style="font-weight: bold;text-align:left;"><strong>Total Revenue</strong></td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;font-weight: bold;">
+                                        <span style="font-weight: bold;">
+                                            <t t-esc="'%.3f' % (docs.total_revenue)"/>
+
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr style="height: 20px;"/>
+                                <tr style="border-bottom: 1px solid black;">
+                                    <td style="font-weight: bold;text-align:left;"><strong>Taxes</strong></td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;font-weight: bold;"><strong>Total OMR</strong>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-nowrap" style="text-align:left;">VAT on Cash Sales</td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;">
+                                        <span style="font-weight: bold;">
+                                            <t t-esc="'%.3f' % (docs.cash_tax+docs.bank_tax)"/>
+
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-nowrap" style="text-align:left;">VAT on Credit Sales</td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;">
+                                        <t style="font-weight: bold;" t-esc="'%.3f' % (docs.crdit_tax)"/>
+
+                                    </td>
+                                </tr>
+                                <tr class="emph" style="border-bottom: 1px solid black;border-top: 1px solid black;font-size: 14px;font-weight: bold;">
+                                    <td class="text-nowrap" style="width: 200px;text-align:left;"><strong>Total VAT Collected</strong></td>
+                                    <td/>
+                                    <td style="width: 160px;text-align: right;">
+                                        <span style="font-weight: bold;">
+                                            <strong><t t-esc="'%.3f' % (docs.crdit_tax+docs.cash_tax+docs.bank_tax)"/></strong>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <br/>
+                                <tr style="height: 25px;"/>
+
+                                <tr class="emph" style="border: 2px solid black;">
+                                    <td style="font-weight: bold;text-align:left;">NET SALES</td>
+                                    <td style="width: 20px;"/>
+                                    <td style="width: 160px;text-align: right;font-weight: bold;">
+                                        <span style="font-weight: bold;">
+                                            <t t-esc="'%.3f' % (docs.total_revenue-docs.tax_amount)"/>
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <br/><br/>
+                    <div class="" style="width:280px;">
+                        <table class="table table-borderless">
+                            <tr>
+                                <td>.................</td>
+                                <td style="width: 180px;"/>
+                                <td>.................</td>
+                            </tr>
+                            <tr>
+                                <td>Cashier:</td>
+                                <td style="width: 180px;"/>
+                                <td>Received:</td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </t>
+        </t>
+    </template>
+</odoo>
