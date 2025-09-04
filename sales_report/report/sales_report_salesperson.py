@@ -53,17 +53,7 @@ class ReportSalesperson(models.AbstractModel):
         docs.tax_amount = sum(orders.mapped('amount_tax'))
         # sales_records.append(tax_amount)
         docs.total_revenue = docs.total_payment_amount_cash + docs.total_payment_amount_bank + docs.total_payment_amount_credit
-        # sales_records.append(total_revenue)
 
-        # docargs = {
-        #     'doc_ids': self.ids,
-        #     'doc_model': model,
-        #     'docs': docs,
-        #     'time': time,
-        #     'orders': sales_records,
-        #     'sessions': sessions
-        # }
-        # return self.env['report'].render('sales_report.report_salesperson', docargs)
         return {
             'doc_ids': self.ids,
             'doc_model': model,
