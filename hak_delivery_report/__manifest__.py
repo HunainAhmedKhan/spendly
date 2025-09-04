@@ -8,7 +8,7 @@
         Delivery Report
     """,
 
-    'author': "HAKTechnologies",
+    'author': "HAK Technologies",
     'website': "https://www.HAKTechnologies.com",
     'images': ['description/icon.png'],
 
