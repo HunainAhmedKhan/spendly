@@ -4,48 +4,6 @@ from collections import defaultdict
 from odoo.exceptions import UserError
 from string import digits
 
-
-class StockQuantInh(models.Model):
-    _inherit = 'pos.session'
-
-    total_cash = fields.Monetary(string="Cash", compute='_compute_session_total', digits='Product Price', store=True,
-                                 compute_sudo=True)
-    total_bank = fields.Monetary(string="Bank", compute='_compute_price_unit', digits='Product Price', store=True,
-                                 compute_sudo=True)
-
-    @api.depends('total_payments_amount')
-    def _compute_session_total(self):
-        for rec in self:
-            rec.total_cash = sum(self.env['pos.payment'].search([("session_id", '=', rec.id)]).filtered(
-                lambda x: x.payment_method_id.journal_id.type == 'cash').mapped("amount"))
-            rec.total_bank = sum(self.env['pos.payment'].search([("session_id", '=', rec.id)]).filtered(
-                lambda x: x.payment_method_id.journal_id.type == 'bank').mapped("amount"))
-
-
-class Partner(models.Model):
-    _inherit = 'res.partner'
-
-    categ_id = fields.Many2one("res.partner.category", string="Category")
-
-    def show_un_paid_invoice(self):
-        return {
-            'name': _('Bills'),
-            'type': 'ir.actions.act_window',
-            'res_model': 'account.move',
-            'view_mode': 'list,form',
-            'domain': [('partner_id', '=', self.id), ('move_type', 'in', ['in_invoice', "in_refund"]),
-                       ('amount_residual', '!=', 0)],
-        }
-
-
-class HaltForecastedReservation(models.Model):
-    _inherit = 'stock.move'
-
-    @api.ondelete(at_uninstall=False)
-    def _unlink_if_draft_or_cancel(self):
-        pass
-
-
 class ProductTemplateInh(models.Model):
     _inherit = 'product.template'
 
@@ -109,14 +67,6 @@ class ProductTemplateInh(models.Model):
             for rec in pro_obj:
                 rec.qty_bol=False
 
-class SaleOrderInh(models.Model):
-    _inherit = 'sale.order'
-
-    def _prepare_confirmation_values(self):
-        return {
-            'state': 'sale',
-        }
-
 
 class SaleOrderLineInh(models.Model):
     _inherit = 'sale.order.line'
@@ -136,10 +86,6 @@ class PurchaseOrderInh(models.Model):
     _inherit = 'purchase.order'
 
     def button_approve(self, force=False):
-        # self = self.filtered(lambda order: order._approval_allowed())
-        # self.write({'state': 'purchase', 'date_approve': self.date_order})
-        # self.filtered(lambda p: p.company_id.po_lock == 'lock').write({'state': 'done'})
-        # return {}
         rec = super().button_approve()
         self.write({'state': 'purchase', 'date_approve': self.date_order})
         return {}
