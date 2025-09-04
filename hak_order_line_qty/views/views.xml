@@ -1,10 +1,7 @@
 <odoo>
     <data>
-
-
-
-
-        <record model="ir.ui.view" id="product_template_form_inherited">
+        
+<!--         <record model="ir.ui.view" id="product_template_form_inherited">
             <field name="name">product.template.list.inh</field>
             <field name="model">product.template</field>
             <field name="inherit_id" ref="product.product_template_tree_view"/>
@@ -16,10 +13,9 @@
                     <field name="location_qty_1"/>
                     <field name="location_qty_6"/>
                     <field name="qty_bol" invisible="1"/>
-
                 </xpath>
             </field>
-        </record>
+        </record> -->
 
         <record id="view_stock_picking_form_inh" model="ir.ui.view">
             <field name="name">stock.picking.form.inh</field>
@@ -31,18 +27,18 @@
                     <field name="number" readonly="1" force_save="1" width="0.3" class="text-end"/>
                 </xpath>
 
-                <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
+<!--                 <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="after">
                     <field name="src_qty"/>
                 </xpath>
 
                 <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_uom_qty']" position="after">
                     <field name="unit_price"  />
-                </xpath>
+                </xpath> -->
 
             </field>
         </record>
 
-        <record id="view_purchase_order_form_inh" model="ir.ui.view">
+<!--         <record id="view_purchase_order_form_inh" model="ir.ui.view">
             <field name="name">purchase.order.form.inh</field>
             <field name="model">purchase.order</field>
             <field name="inherit_id" ref="purchase.purchase_order_form"/>
@@ -53,9 +49,9 @@
                 </xpath>
 
             </field>
-        </record>
+        </record> -->
 
-        <record id="view_sale_order_form_inh" model="ir.ui.view">
+<!--         <record id="view_sale_order_form_inh" model="ir.ui.view">
             <field name="name">sale.order.form.inh</field>
             <field name="model">sale.order</field>
             <field name="inherit_id" ref="sale.view_order_form"/>
@@ -64,9 +60,9 @@
                     <field name="number" string="S.No" width="0.5" class="text-center"/>
                 </xpath>
             </field>
-        </record>
+        </record> -->
 
-        <record id="view_pos_session_form_inh" model="ir.ui.view">
+<!--         <record id="view_pos_session_form_inh" model="ir.ui.view">
             <field name="name">pos.session.form</field>
             <field name="model">pos.session</field>
             <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
@@ -88,9 +84,9 @@
                 </xpath>
 
             </field>
-        </record>
+        </record> -->
 
-        <record id="hm_invoice_tree" model="ir.ui.view">
+<!--         <record id="hm_invoice_tree" model="ir.ui.view">
             <field name="name">account.move.list</field>
             <field name="model">account.move</field>
             <field name="inherit_id" ref="account.view_move_tree"/>
@@ -117,9 +113,9 @@
                 </xpath>
 
             </field>
-        </record>
+        </record> -->
 
-        <record id="hm_stock_picking_inherit" model="ir.ui.view">
+<!--         <record id="hm_stock_picking_inherit" model="ir.ui.view">
             <field name="name">stock picking</field>
             <field name="model">stock.picking</field>
             <field name="inherit_id" ref="stock.view_picking_form"/>
@@ -130,6 +126,6 @@
                 </xpath>
             </field>
         </record>
-
+ -->
     </data>
 </odoo>
