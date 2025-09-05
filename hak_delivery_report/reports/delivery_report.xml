@@ -68,10 +68,10 @@
             </xpath>
             <xpath expr="//div[@class='page']" position="replace">
                 <t t-foreach="docs" t-as="o">
-                    <div class="page" style="font-size:16px">
+                    <div class="page" >
 
                         <table class="table table-sm o_main_table table-borderless" style="margin-top:60px">
-                            <thead>
+                            <thead style="font-size:13px">
                                 <tr>
                                     <th class="text-center" width="5%"><strong>Sr#</strong></th>
                                     <th class="text-center" width="5%"><strong>Barcode</strong></th>
@@ -85,7 +85,7 @@
                                     <th ><strong>Total Sale</strong></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody style="font-size:12px">
                                 <t t-set="total_cost" t-value="0"/>
                                 <t t-set="total_sale" t-value="0"/>
                                 <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.product_uom_qty)"/>
