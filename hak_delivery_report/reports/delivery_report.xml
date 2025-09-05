@@ -96,7 +96,7 @@
                                     <td>
                                         <span t-field="move.product_id.barcode"/>
                                     </td>
-                                    <td <td class="text-nowrap">
+                                    <td class="text-nowrap">
                                         <span t-field="move.product_id.name"/>
                                     </td>
 
