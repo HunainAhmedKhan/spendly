@@ -14,7 +14,6 @@
     'assets': {
         'point_of_sale.assets': [
             'Hii_POS_Report/static/src/xml/Screens/ReceiptScreen/pos_order_slip.xml',
-            'Hii_POS_Report/static/src/js/*.js',
         ],
     },
     'license': 'LGPL-3',
