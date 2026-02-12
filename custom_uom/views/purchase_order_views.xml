@@ -1,0 +1,17 @@
+<odoo>
+	<data>
+		<record id="form_view_purchase_order" model="ir.ui.view">
+			<field name="name">form_view_purchase_order</field>
+			<field name="model">purchase.order</field>
+			<field name="inherit_id" ref="purchase.purchase_order_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='order_line']/list/field[@name='product_uom_id']" position="before">
+					<field name="qty_in_reference_uom" force_save="1"  optional="show"/>
+					<field name="qty_received_ref_uom" invisible="[('parent.state', 'not in', ('purchase', 'done'))]" optional="show"/>
+					<field name="qty_invoiced_ref_uom" column_invisible="parent.state not in ('purchase', 'done')" optional="show"/>
+					<field name="reference_uom" optional="show"/>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</odoo>

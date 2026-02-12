@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+	<data>
+		<record id="inherited_sale_order_line_form" model="ir.ui.view">
+			<field name="name">inherited.model.view</field>
+			<field name="model">sale.order</field>
+			<field name="inherit_id" ref="sale.view_order_form"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+					<field name="qty_in_reference_uom" groups="uom.group_uom" optional="show"/>
+					<field name="qty_delivered_ref_uom" decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')" column_invisible="parent.state not in ['sale', 'done']" readonly="qty_delivered_method != 'manual'" optional="show"/>
+					<field name="qty_invoiced_ref_uom" decoration-info="(not display_type and invoice_status == 'to invoice')" decoration-bf="(not display_type and invoice_status == 'to invoice')" string="Invoiced" column_invisible="parent.state not in ['sale', 'done']" optional="show"/>
+					<field name="reference_uom" groups="uom.group_uom" optional="show"/>
+				</xpath>
+			</field>
+		</record>
+	</data>
+</odoo>

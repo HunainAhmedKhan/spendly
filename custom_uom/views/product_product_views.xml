@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+		<record model="ir.ui.view" id="product_product_stock_tree_inherit_multi_uom">
+			<field name="name">product.product.stock.tree.inherit.multi.uom</field>
+			<field name="model">product.product</field>
+			<field name="inherit_id" ref="stock.product_product_stock_tree"/>
+			<field name="arch" type="xml">
+				<field name="uom_id" position="before">
+					<field name="total_quantity_ref_uom" sum="Total Complete" groups="uom.group_uom" optional="hide" />
+					<field name="remaining_quantity_ref_uom" sum="Total Remaining" groups="uom.group_uom" optional="hide" />
+					<field name="qty_in_reference_uom" sum="Total On Hand" string="Ref. On Hand" groups="uom.group_uom" optional="hide" />
+					<field name="free_qty_ref_uom" sum="Total Free to Use" groups="uom.group_uom" optional="hide" />
+					<field name="incoming_qty_ref_uom" sum="Total Incoming" groups="uom.group_uom" optional="hide" />
+					<field name="outgoing_qty_ref_uom" sum="Total Outgoing" groups="uom.group_uom" optional="hide" />
+					<field name="virtual_available_ref_uom" optional="hide" sum="Total Forecasted"/>
+					<field name="reference_uom" groups="uom.group_uom" optional="hide"/>
+				</field>
+			</field>
+		</record>
+	</data>
+</odoo>
