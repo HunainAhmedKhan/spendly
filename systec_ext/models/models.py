@@ -107,7 +107,7 @@ class ConsignmentHandling(models.Model):
     def _compute_account_move_count(self):
         for rec in self:
             rec.invoice_count = self.env["account.move"].search_count([
-                ("bill_number", "=", rec.bill_number)
+                ("bill_number", "=", rec.bill_number),
                 ("move_type", "=", "out_invoice")
             ])
 
