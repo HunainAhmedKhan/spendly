@@ -104,8 +104,7 @@ class ConsignmentHandling(models.Model):
             ])
 
             rec.bill_count = self.env["account.move"].search_count([
-                ("bill_number", "=", rec.bill_number),
-                ("move_type", "=", "in_invoice")
+                ("bill_number", "=", rec.bill_number),("move_type", "=", "in_invoice")
             ])
 
     def action_view_invoices(self):
@@ -116,8 +115,7 @@ class ConsignmentHandling(models.Model):
             "res_model": "account.move",
             "view_mode": "list,form",
             "domain": [
-                ("bill_number", "=",  self.bill_number),
-                ("move_type", "=", "out_invoice"),
+                ("bill_number", "=",  self.bill_number),("move_type", "=", "out_invoice")
             ],
             "context": {
                 "default_move_type": "out_invoice", 'default_invoice_origin': self.bill_number,'default_partner_id': self.customer_id.id,'default_bill_number': self.bill_number},
