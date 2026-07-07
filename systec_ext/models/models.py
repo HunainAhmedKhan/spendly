@@ -223,6 +223,23 @@ class ProductProduct(models.Model):
         digits=(16, 3),
     )
 
+    
+class StockMove(models.Model):
+    _inherit = "stock.move"
+
+    cbm = fields.Float(
+        string="CBM",
+        help="Total CBM for this stock move."
+    )
+
+
+    total_cbm = fields.Float(
+        string="Total CBM",
+        compute="_compute_total_cbm",
+        store=True,
+        digits=(16, 3),
+    )
+
     @api.onchange("product_id")
     def _onchange_product_id_cbm(self):
         """Load CBM from product when product is selected."""
@@ -251,22 +268,6 @@ class ProductProduct(models.Model):
                     move.product_id.cbm = move.cbm
         return res
 
-class StockMove(models.Model):
-    _inherit = "stock.move"
-
-
-    cbm = fields.Float(
-        string="CBM",
-        help="Total CBM for this stock move."
-    )
-
-
-    total_cbm = fields.Float(
-        string="Total CBM",
-        compute="_compute_total_cbm",
-        store=True,
-        digits=(16, 3),
-    )
 
     @api.depends("product_uom_qty","quantity", "cbm")
     def _compute_total_cbm(self):
