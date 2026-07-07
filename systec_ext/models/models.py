@@ -77,7 +77,7 @@ class ConsignmentHandling(models.Model):
         digits=(16, 3),
     )
 
-    @api.depends("bill_number")
+
     def _compute_cbm(self):
         StockPicking = self.env["stock.picking"]
 
