@@ -423,6 +423,8 @@ class StockPicking(models.Model):
             "move_type": "out_invoice",
             "partner_id": self.partner_id.id,
             "invoice_origin": self.bill_number,
+             "bill_number": self.bill_number,
+             "ref": self.bill_number,
             "invoice_line_ids": invoice_lines,
         })
 
