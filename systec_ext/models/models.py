@@ -78,13 +78,13 @@ class ConsignmentHandling(models.Model):
         for rec in self:
             # Incoming Receipts
             receipts = StockPicking.search([
-                ("bill_number", "=", rec.bill_number),
+                ("origin", "=", rec.bill_number),
                 ("picking_type_code", "=", "incoming"),
             ])
 
             # Outgoing Deliveries
             deliveries = StockPicking.search([
-                ("bill_number", "=", rec.bill_number),
+                ("origin", "=", rec.bill_number),
                 ("picking_type_code", "=", "outgoing"),
             ])
 
