@@ -120,7 +120,7 @@ class ConsignmentHandling(models.Model):
                 ("move_type", "=", "out_invoice"),
             ],
             "context": {
-                "default_move_type": "out_invoice", 'default_invoice_origin': self.name,'default_partner_id': self.customer_id.id,'default_bill_number': self.bill_number},
+                "default_move_type": "out_invoice", 'default_invoice_origin': self.bill_number,'default_partner_id': self.customer_id.id,'default_bill_number': self.bill_number},
         }
 
     def action_view_bills(self):
@@ -136,7 +136,7 @@ class ConsignmentHandling(models.Model):
             ],
             "context": {
                 "default_move_type": "in_invoice",
-                'default_invoice_origin': self.name,'default_ref': self.bill_number,'default_bill_number': self.bill_number},
+                'default_invoice_origin': self.bill_number,'default_ref': self.bill_number,'default_bill_number': self.bill_number},
         }
 
     @api.model_create_multi
@@ -152,8 +152,8 @@ class ConsignmentHandling(models.Model):
 
     def _compute_picking_count(self):
         for rec in self:
-            rec.receipt_count = self.env["stock.picking"].search_count([("partner_id", "=", self.customer_id.id),("origin", "=",self.name),("picking_type_id.code", "=", "incoming")])
-            rec.delivery_count = self.env["stock.picking"].search_count([("partner_id", "=", self.customer_id.id),("origin", "=",self.name),("picking_type_id.code", "=", "outgoing")])
+            rec.receipt_count = self.env["stock.picking"].search_count([("partner_id", "=", self.customer_id.id),("origin", "=",self.bill_number),("picking_type_id.code", "=", "incoming")])
+            rec.delivery_count = self.env["stock.picking"].search_count([("partner_id", "=", self.customer_id.id),("origin", "=",self.bill_number),("picking_type_id.code", "=", "outgoing")])
 
     def action_view_receipts(self):
         self.ensure_one()
@@ -166,8 +166,8 @@ class ConsignmentHandling(models.Model):
             "name": "Receipts",
             "res_model": "stock.picking",
             "view_mode": "list,form",
-            "domain": [("partner_id", "=", self.customer_id.id),("origin", "=", self.name),("picking_type_id.code", "=", "incoming")],
-            'context': {'default_partner_id': self.customer_id.id, 'default_origin': self.name,'default_picking_type_id':picking_type.id}
+            "domain": [("partner_id", "=", self.customer_id.id),("origin", "=", self.bill_number),("picking_type_id.code", "=", "incoming")],
+            'context': {'default_partner_id': self.customer_id.id, 'default_origin': self.bill_number,'default_picking_type_id':picking_type.id}
         }
 
     def action_view_deliveries(self):
@@ -181,8 +181,8 @@ class ConsignmentHandling(models.Model):
             "name": "Deliveries",
             "res_model": "stock.picking",
             "view_mode": "list,form",
-            "domain": [("partner_id", "=", self.customer_id.id),("origin", "=", self.name),("picking_type_id.code", "=", "outgoing")],
-            'context': {'default_partner_id': self.customer_id.id,'default_origin':self.name,'default_picking_type_id':picking_type.id}
+            "domain": [("partner_id", "=", self.customer_id.id),("origin", "=", self.bill_number),("picking_type_id.code", "=", "outgoing")],
+            'context': {'default_partner_id': self.customer_id.id,'default_origin':self.bill_number,'default_picking_type_id':picking_type.id}
         }
 
 class AccountMove(models.Model):
