@@ -384,7 +384,7 @@ class StockPicking(models.Model):
 
         # days difference
         scheduled = self.scheduled_date.date() if self.scheduled_date else False
-        consignment = self.env['consignment.handling'].search([('name', '=', self.origin)], limit=1)
+        consignment = self.env['consignment.handling'].search([('bill_number', '=', self.origin)], limit=1)
         if not consignment:
             raise UserError("Consignment record not found for this picking.")
         entry = consignment.date.date()
