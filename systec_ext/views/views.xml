@@ -142,12 +142,11 @@
                             <field name="price"/>
                         </group>
 
-                    <group string="CBM Summary" col="3">
+                    <group string="CBM Summary">
                         <field name="out_cbm" />
                         <field name="left_cbm"/>
                         <field name="total_cbm" />
                     </group>
-
                     </group>
 
                     <notebook>
