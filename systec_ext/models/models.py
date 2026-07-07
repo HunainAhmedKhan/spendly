@@ -58,23 +58,17 @@ class ConsignmentHandling(models.Model):
 
     total_cbm = fields.Float(
         string="Received CBM",
-        compute="_compute_cbm",
-        store=True,
-        digits=(16, 3),
+        compute="_compute_cbm"
     )
 
     out_cbm = fields.Float(
         string="Delivered CBM",
-        compute="_compute_cbm",
-        store=True,
-        digits=(16, 3),
+        compute="_compute_cbm"
     )
 
     left_cbm = fields.Float(
         string="Left CBM",
-        compute="_compute_cbm",
-        store=True,
-        digits=(16, 3),
+        compute="_compute_cbm"
     )
 
 
@@ -85,14 +79,12 @@ class ConsignmentHandling(models.Model):
             # Incoming Receipts
             receipts = StockPicking.search([
                 ("bill_number", "=", rec.bill_number),
-                ("state", "=", "done"),
                 ("picking_type_code", "=", "incoming"),
             ])
 
             # Outgoing Deliveries
             deliveries = StockPicking.search([
                 ("bill_number", "=", rec.bill_number),
-                ("state", "=", "done"),
                 ("picking_type_code", "=", "outgoing"),
             ])
 
