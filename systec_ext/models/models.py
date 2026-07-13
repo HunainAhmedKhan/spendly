@@ -129,7 +129,7 @@ class ConsignmentHandling(models.Model):
             "res_model": "account.move",
             "view_mode": "list,form",
             "domain": [
-                ("bill_number", "=", self.name),
+                ("bill_number", "=", self.bill_number),
                 ("move_type", "=", "in_invoice")
             ],
             "context": {
